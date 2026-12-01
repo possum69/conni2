@@ -258,6 +258,22 @@ Check Program Filters And Views
     Select From List By Value    id=program-view-filter    list
     Wait Until Page Contains Element    css=#program-cards article.card
 
+    Click Element    xpath=//article[contains(@class,"card")][.//h3[normalize-space()="${EARLIER_TOPIC}"]]/details[contains(@class,"item-editor")]/summary
+    Select Checkbox    xpath=//form[@data-edit-name="${EARLIER_TOPIC}"]//input[@name="alwaysShow"]
+    Click Element    xpath=//form[@data-edit-name="${EARLIER_TOPIC}"]//button[contains(@class,"save-item")]
+    Select From List By Value    id=program-language-filter    Spanish
+    Select From List By Value    id=program-liked-filter    my-likes
+    Input Text    id=program-search-filter    no-such-program-item
+    Element Should Contain    id=program-item-count    1
+    Element Should Contain    id=program-cards    ${EARLIER_TOPIC}
+    Select From List By Value    id=program-view-filter    calendar
+    Element Should Contain    id=program-item-count    1
+    Element Should Contain    id=program-cards    ${EARLIER_TOPIC}
+    Select From List By Value    id=program-view-filter    list
+    Select From List By Value    id=program-language-filter    all
+    Select From List By Value    id=program-liked-filter    all
+    Clear Element Text    id=program-search-filter
+
 Check Topic Filters And Sort Options
     [Arguments]    ${program_name}    ${topic_name}
     Click Element    css=button.tab[data-tab="topics"]

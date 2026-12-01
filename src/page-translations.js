@@ -13,7 +13,7 @@ window.pageTranslations = {
     searchPlaceholder: 'Name, description, contributor', details: 'Details:', full: 'Full', compact: 'Compact', view: 'View:', list: 'List', calendar: 'Calendar',
     loadingProgram: 'Loading program...', loadingTopics: 'Loading topics...', loadingLocations: 'Loading locations...', show: 'Show:', allItems: 'All items',
     topicsOnly: 'Topics only', sortBy: 'Sort by:', date: 'Date', likes: 'Likes', name: 'Name:', programBadge: 'Program', topicBadge: 'Topic',
-    likers: 'Likers:', contributors: 'Contributors:', programNoMatches: 'No program items match these filters.', itemsNoMatches: 'No program items or topics match these filters.', itemsShown: 'Showing {count} items',
+    likers: 'Likers:', contributors: 'Contributors:', alwaysShowInProgram: 'Always show in program', programNoMatches: 'No program items match these filters.', itemsNoMatches: 'No program items or topics match these filters.', itemsShown: 'Showing {count} items',
     dateNotSet: 'Date not set', likeAction: '♡ Like', unlikeAction: '♥ Liked', likeTitle: 'Like this item', unlikeTitle: 'Unlike this item',
     setNameFirst: 'Set your name first', likesCount: '{count} likes', likedByTooltip: 'Liked by: {names}', noLikerNames: 'No liker names available',
     capacity: 'Capacity:', facilities: 'Facilities:', programItems: 'Program items:', noProgramItems: 'No program items', locationBadge: 'Location', minutes: '{count} min', loadError: 'Could not load program data.'
@@ -30,7 +30,7 @@ window.pageTranslations = {
     searchPlaceholder: 'Name, Beschreibung, Mitwirkende', details: 'Details:', full: 'Vollständig', compact: 'Kompakt', view: 'Ansicht:', list: 'Liste', calendar: 'Kalender',
     loadingProgram: 'Programm wird geladen...', loadingTopics: 'Themen werden geladen...', loadingLocations: 'Orte werden geladen...', show: 'Anzeigen:', allItems: 'Alle Einträge',
     topicsOnly: 'Nur Themen', sortBy: 'Sortieren nach:', date: 'Datum', likes: 'Likes', name: 'Name:', programBadge: 'Programm', topicBadge: 'Thema',
-    likers: 'Personen, denen es gefällt:', contributors: 'Mitwirkende:', programNoMatches: 'Keine Programmpunkte entsprechen diesen Filtern.', itemsNoMatches: 'Keine Programmpunkte oder Themen entsprechen diesen Filtern.', itemsShown: '{count} Einträge angezeigt',
+    likers: 'Personen, denen es gefällt:', contributors: 'Mitwirkende:', alwaysShowInProgram: 'Immer im Programm anzeigen', programNoMatches: 'Keine Programmpunkte entsprechen diesen Filtern.', itemsNoMatches: 'Keine Programmpunkte oder Themen entsprechen diesen Filtern.', itemsShown: '{count} Einträge angezeigt',
     dateNotSet: 'Kein Datum festgelegt', likeAction: '♡ Gefällt mir', unlikeAction: '♥ Gefällt mir', likeTitle: 'Eintrag liken', unlikeTitle: 'Like entfernen',
     setNameFirst: 'Gib zuerst deinen Namen ein', likesCount: '{count} Likes', likedByTooltip: 'Gefällt: {names}', noLikerNames: 'Keine Namen verfügbar',
     capacity: 'Kapazität:', facilities: 'Ausstattung:', programItems: 'Programmpunkte:', noProgramItems: 'Keine Programmpunkte', locationBadge: 'Ort', minutes: '{count} Min.', loadError: 'Programmdaten konnten nicht geladen werden.'

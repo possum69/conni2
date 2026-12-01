@@ -768,6 +768,11 @@ class ConniHandler(SimpleHTTPRequestHandler):
             })
 
             if target_type == "program":
+                always_show = request.get("alwaysShow", item.get("alwaysShow", False))
+                if not isinstance(always_show, bool):
+                    self.send_json(400, {"error": "Invalid always-show setting"})
+                    return
+
                 location = request.get("location")
                 date = request.get("date")
                 start = request.get("start")
@@ -799,9 +804,10 @@ class ConniHandler(SimpleHTTPRequestHandler):
                     "start": start_time.strftime("%H:%M"),
                     "end": end_time.strftime("%H:%M"),
                     "duration": duration,
+                    "alwaysShow": always_show,
                 })
             else:
-                for field in ("location", "date", "start", "end", "duration"):
+                for field in ("location", "date", "start", "end", "duration", "alwaysShow"):
                     updated_item.pop(field, None)
 
             if target_type == source_type:

@@ -103,7 +103,7 @@ The server runs up to 64 request workers and admits up to 256 additional queued 
 - Sign in with GitHub, then choose an event you can access or create one. The creator can grant or revoke access for other GitHub accounts, and only the creator can rename or delete the event.
 - Assign contributors from the event creator and authorized accounts; the server rejects new contributor names outside that list.
 - Keep each event's locations, scheduled program, and topic ideas separate.
-- Browse the program in list or calendar view; filter by language, likes, contributions, or search terms and see the matching item count.
+- Browse the program in list or calendar view; filter by language, likes, contributions, or search terms and see the matching item count. Mark any program item to always show it in both views, regardless of those filters.
 - Browse and create topics, edit item details, and schedule a topic in the program; the event creator can edit every topic and program item, while other users can edit their own contributions. The topic view shows the count of matching items.
 - Language, item-type, and likes filters default to All, and topics default to date order. Entering a name does not change the selected likes filter.
 - Create and edit locations, including descriptions, capacity, and facilities. Location capacity appears in the scheduling dropdown; renaming a location updates program items assigned to it.

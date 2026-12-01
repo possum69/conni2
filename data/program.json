@@ -1,3 +1,44 @@
 {
-    "events": []
+    "events": [
+        {
+            "id": "812eb5fcc66841b9baf99ff87516536e",
+            "name": "Test 01122026",
+            "creatorId": "local-development",
+            "creatorLogin": "Bernd Mattern",
+            "creatorProvider": "github",
+            "authorizedUsers": [],
+            "program": [
+                {
+                    "name": "Rahmen 1",
+                    "desc": "always show",
+                    "contributers": [
+                        "Bernd Mattern"
+                    ],
+                    "languages": [
+                        "Deutsch"
+                    ],
+                    "likers": [],
+                    "likeCount": 0,
+                    "location": "Wohnzimmer",
+                    "date": "2026-12-01",
+                    "start": "06:57",
+                    "end": "08:57",
+                    "duration": 120,
+                    "alwaysShow": true
+                }
+            ],
+            "topics": [],
+            "locations": [
+                {
+                    "name": "Wohnzimmer",
+                    "desc": "Wohn- und Eßzimmer",
+                    "facilities": [
+                        "6 Stühle",
+                        "4 Sofa Plätze"
+                    ],
+                    "capacity": 10
+                }
+            ]
+        }
+    ]
 }

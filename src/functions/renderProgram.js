@@ -2,11 +2,15 @@ function renderProgram(items, selectedLanguage = 'all', detailMode = 'full', sea
   const root = document.getElementById('program-cards');
   const viewMode = document.getElementById('program-view-filter').value;
   document.getElementById('program-detail-filter-group').hidden = viewMode === 'calendar';
-  const filteredItems = (selectedLanguage === 'all'
-    ? items
-    : items.filter(item => (item.languages || []).includes(selectedLanguage)))
-    .filter(item => matchesSearch(item, searchText))
-    .filter(item => matchesLikedBy(item, likedBy, 'program'))
+  const filteredItems = items.filter(item => {
+    if (item.alwaysShow === true) return true;
+
+    const matchesLanguage = selectedLanguage === 'all'
+      || (item.languages || []).includes(selectedLanguage);
+    return matchesLanguage
+      && matchesSearch(item, searchText)
+      && matchesLikedBy(item, likedBy, 'program');
+  })
     .slice()
     .sort((a, b) => new Date(getSortDateTimeValue(a)) - new Date(getSortDateTimeValue(b)));
 

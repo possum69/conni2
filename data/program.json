@@ -25,6 +25,26 @@
                     "end": "08:57",
                     "duration": 120,
                     "alwaysShow": true
+                },
+                {
+                    "name": "Frank 1",
+                    "desc": "frnk tst",
+                    "contributers": [
+                        "Frank"
+                    ],
+                    "languages": [
+                        "Englisch"
+                    ],
+                    "likers": [],
+                    "likeCount": 0,
+                    "itemCreatorId": "local-development",
+                    "itemCreatorLogin": "Frank",
+                    "itemCreatorProvider": "local",
+                    "location": "Wohnzimmer",
+                    "date": "2026-12-02",
+                    "start": "07:09",
+                    "end": "10:09",
+                    "duration": 180
                 }
             ],
             "topics": [],

@@ -768,10 +768,16 @@ class ConniHandler(SimpleHTTPRequestHandler):
             })
 
             if target_type == "program":
-                always_show = request.get("alwaysShow", item.get("alwaysShow", False))
-                if not isinstance(always_show, bool):
-                    self.send_json(400, {"error": "Invalid always-show setting"})
-                    return
+                if "alwaysShow" in request:
+                    always_show = request["alwaysShow"]
+                    if not isinstance(always_show, bool):
+                        self.send_json(400, {"error": "Invalid always-show setting"})
+                        return
+                    if always_show != item.get("alwaysShow", False):
+                        if not self.can_set_always_show(event, item, user):
+                            self.send_json(403, {"error": "Only the event or program item creator can change always-show"})
+                            return
+                        updated_item["alwaysShow"] = always_show
 
                 location = request.get("location")
                 date = request.get("date")
@@ -804,10 +810,9 @@ class ConniHandler(SimpleHTTPRequestHandler):
                     "start": start_time.strftime("%H:%M"),
                     "end": end_time.strftime("%H:%M"),
                     "duration": duration,
-                    "alwaysShow": always_show,
                 })
             else:
-                for field in ("location", "date", "start", "end", "duration", "alwaysShow"):
+                for field in ("location", "date", "start", "end", "duration"):
                     updated_item.pop(field, None)
 
             if target_type == source_type:
@@ -923,6 +928,32 @@ class ConniHandler(SimpleHTTPRequestHandler):
                 return False
         creator_login = event.get("creatorLogin")
         return isinstance(creator_login, str) and creator_login.strip().casefold() == user.get("login", "").casefold()
+
+    @classmethod
+    def can_set_always_show(cls, event, item, user):
+        if user.get("local"):
+            event_creator = (
+                str(event.get("creatorId", "")) == user.get("id")
+                and isinstance(event.get("creatorLogin"), str)
+                and event["creatorLogin"].strip().casefold() == user.get("login", "").strip().casefold()
+            )
+        else:
+            event_creator = cls.is_event_creator(event, user)
+        if event_creator:
+            return True
+
+        creator_provider = user.get("provider", "local" if user.get("local") else "github")
+        if item.get("itemCreatorId") != user.get("id"):
+            return False
+        if item.get("itemCreatorProvider", "github") != creator_provider:
+            return False
+        return (
+            not user.get("local")
+            or (
+                isinstance(item.get("itemCreatorLogin"), str)
+                and item["itemCreatorLogin"].strip().casefold() == user.get("login", "").strip().casefold()
+            )
+        )
 
     def add_authorized_user(self, request, user):
         event_id = request.get("eventId")
@@ -1050,6 +1081,9 @@ class ConniHandler(SimpleHTTPRequestHandler):
             "languages": self.clean_string_list(languages),
             "likers": [],
             "likeCount": 0,
+            "itemCreatorId": user["id"],
+            "itemCreatorLogin": user["login"],
+            "itemCreatorProvider": user.get("provider", "local" if user.get("local") else "github"),
         }
         topics.append(topic)
         self.write_data(data)

@@ -282,6 +282,7 @@
     <script src="functions/matchesLikedBy.js"></script>
     <script src="functions/canManageItem.js"></script>
     <script src="functions/canEditItem.js"></script>
+    <script src="functions/canSetAlwaysShow.js"></script>
     <script src="functions/isCurrentEventCreator.js"></script>
     <script src="functions/escapeAttributeValue.js"></script>
     <script src="functions/getSortDateTimeValue.js"></script>
@@ -301,6 +302,8 @@
       let currentPageLanguage = 'en';
       let currentUserName = '';
       let currentUserId = '';
+      let currentUserProvider = 'github';
+      let currentUserIsLocal = false;
       let currentEventId = '';
       let currentEvent = null;
       let availableEvents = [];

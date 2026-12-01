@@ -171,6 +171,8 @@ async function initializeEventFlow() {
     const result = await response.json();
     currentUserId = result.user.id;
     currentUserName = result.user.login;
+    currentUserProvider = result.user.provider || (result.user.local ? 'local' : 'github');
+    currentUserIsLocal = result.user.local === true;
     if (result.user.local && !currentUserName) {
       githubLoginLink.hidden = true;
       microsoftLoginLink.hidden = true;

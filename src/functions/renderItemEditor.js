@@ -62,7 +62,7 @@ function renderItemEditor(item, itemType) {
             <input name="end" type="time" value="${escapeAttributeValue(item.end || '')}" ${isProgram ? 'required' : ''} />
           </div>
         </div>
-        ${isProgram ? `
+        ${isProgram && canSetAlwaysShow(item) ? `
           <label class="item-editor-move">
             <input type="checkbox" name="alwaysShow" ${item.alwaysShow === true ? 'checked' : ''} /> ${translate('alwaysShowInProgram')}
           </label>

@@ -27,7 +27,9 @@ async function saveItem(form) {
         date: formData.get('date'),
         start: formData.get('start'),
         end: formData.get('end'),
-        alwaysShow: formData.get('alwaysShow') === 'on'
+        ...(form.elements.namedItem('alwaysShow')
+          ? { alwaysShow: formData.get('alwaysShow') === 'on' }
+          : {})
       })
     });
     const result = await response.json();
